@@ -39,3 +39,19 @@ jobs:
         with:
           name: deployment-package
           path: deployment-package.zip
+
+
+  download:
+
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Download deployment artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: deployment-package
+
+      - name: List downloaded files
+        run: ls -la
