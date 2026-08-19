@@ -55,3 +55,11 @@ jobs:
 
       - name: List downloaded files
         run: ls -la
+
+      - name: Extract deployment package
+        run: unzip deployment-package.zip -d extracted
+
+      - name: Inspect deployment package
+        run: |
+          echo "Contents of deployment package:"
+          find extracted -type f
